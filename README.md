@@ -1,5 +1,7 @@
 # door-force-calculator
 
+[![ci](https://github.com/andrew-myers-collab/door-force-calculator/actions/workflows/ci.yml/badge.svg)](https://github.com/andrew-myers-collab/door-force-calculator/actions/workflows/ci.yml)
+
 A door closer that is too strong, or a pressure difference across a door, can make a door too hard to open for a person in a wheelchair or for people who must leave in an emergency. This page calculates the force at the handle of a hinged door from the door size, the closer torque, and the pressure difference, and compares it with public opening-force limits. It is a planning aid, and a qualified person decides.
 
 ## Quick start
