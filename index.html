@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Door force calculator</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font: 16px/1.4 system-ui, sans-serif; margin: 0 auto; padding: 12px; max-width: 60rem; color: #1b1b1b; }
+  h1 { font-size: 1.4rem; margin: 0 0 .25rem; }
+  h2 { font-size: 1.1rem; margin-top: 1.5rem; }
+  label { display: block; margin: .6rem 0 .15rem; font-weight: 600; }
+  input, select, textarea, button { width: 100%; max-width: 100%; font: inherit; padding: .4rem; }
+  button { width: auto; cursor: pointer; margin: .25rem .25rem .25rem 0; }
+  textarea { min-height: 8rem; font-family: ui-monospace, monospace; font-size: .85rem; }
+  .big { font-size: 1.15rem; font-weight: 600; }
+  .note, .src { font-size: .9rem; color: #444; }
+  .err { color: #a00000; }
+  .scroll { overflow-x: auto; max-width: 100%; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #bbb; padding: .25rem .4rem; text-align: left; white-space: nowrap; }
+  tr.OVER td { background: #fde4e4; } tr.CHECK td { background: #fff3cd; } tr.NOCLOSE td { background: #e6eefb; }
+  pre { white-space: pre-wrap; word-break: break-all; }
+  @media print { form, button, textarea, .noprint { display: none; } body { max-width: none; } }
+</style>
+</head>
+<body>
+<h1>Door force calculator</h1>
+<p class="note">Force at the handle of a hinged door from the closer and the pressure difference. Planning aid only. A qualified person must measure the door and decide.</p>
+
+<form class="noprint" onsubmit="return false">
+  <label for="id">Door ID</label><input id="id" value="DEMO-D01">
+  <label for="units">Units</label>
+  <select id="units"><option value="SI">SI (m, N, Pa)</option><option value="US">US (in, lbf, in of water)</option></select>
+  <label for="width" id="lblWidth">Door width</label><input id="width" type="number" step="any" value="0.914">
+  <label for="height" id="lblHeight">Door height</label><input id="height" type="number" step="any" value="2.134">
+  <label for="offset" id="lblOffset">Handle to latch edge, d</label><input id="offset" type="number" step="any" value="0.076">
+  <label for="closerKind">Closer value is</label>
+  <select id="closerKind"><option value="moment">Moment at the hinge</option><option value="force">Force at the handle</option></select>
+  <label for="closer" id="lblCloser">Closer</label><input id="closer" type="number" step="any" value="15">
+  <label for="dp" id="lblDp">Pressure difference</label><input id="dp" type="number" step="any" value="0">
+  <label for="limit">Limit</label><select id="limit"></select>
+  <div id="customWrap" hidden><label for="customLimit" id="lblCustom">Custom limit</label><input id="customLimit" type="number" step="any" value="40"></div>
+</form>
+
+<h2>Result</h2>
+<div id="single"></div>
+
+<h2>Door schedule (CSV)</h2>
+<p class="note noprint">Header: id,units,width,height,handle_offset,closer_moment,closer_force,dp,limit. Units per row: SI (m, N m, N, Pa) or US (in, lbf in, lbf, in of water).</p>
+<textarea id="csv" class="noprint" aria-label="CSV door schedule"></textarea>
+<div class="noprint">
+  <button id="sample" type="button">Load sample</button>
+  <button id="download" type="button">Download results CSV</button>
+  <button id="print" type="button">Print</button>
+</div>
+<div id="batch"></div>
+
+<h2>Limit presets</h2>
+<ul id="sources" class="src"></ul>
+<p class="note">Check the edition your jurisdiction adopts. This page does not show that a door meets any code.</p>
+
+<script type="text/plain" id="sampleText">
+id,units,width,height,handle_offset,closer_moment,closer_force,dp,limit
+DEMO-D01,SI,0.914,2.134,0.076,15,,0,ADA2010-INT
+DEMO-D02,SI,0.914,2.134,0.076,22,,0,ADA2010-INT
+DEMO-D03,SI,0.914,2.134,0.076,17.5,,0,ADA2010-INT
+DEMO-D04,SI,0.914,2.134,0.076,,45,85,CODE-SET-MOTION
+DEMO-D05,US,36,84,3,,10,0.35,CODE-SET-MOTION
+DEMO-D06,SI,0.914,2.134,0.076,10,,-20,CODE-SET-MOTION
+DEMO-D07,SI,0.914,2.134,0.6,15,,0,ADA2010-INT
+DEMO-D08,SI,0.914,2.134,0.076,15,45,0,ADA2010-INT
+DEMO-D09,SI,0.914,2.134,0.076,15,,0,ADA2099
+</script>
+<script src="units.js"></script>
+<script src="force.js"></script>
+<script src="limits.js"></script>
+<script src="check.js"></script>
+<script src="csv.js"></script>
+<script src="session.js"></script>
+<script src="view.js"></script>
+</body>
+</html>
